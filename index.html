@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="red">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15 Meses — 1 de Enero 2027 · Para Astrid</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (serif dramática) + Inter (cuerpo limpio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       VARIABLES DE TEMA: Negro Carbón + Rojo Oscuro / Dorado
+       ========================================================================= */
+    :root,
+    [data-theme="red"] {
+      --bg-deep: #09090b;
+      --bg-surface: #121216;
+      --bg-elevated: #1a1a20;
+      --accent: #c1121f;
+      --accent-dark: #7a0912;
+      --accent-glow: rgba(193, 18, 31, 0.45);
+      --accent-soft: rgba(139, 0, 0, 0.24);
+      --text-main: #f5f2f2;
+      --text-muted: #a69ea0;
+      --border-subtle: rgba(193, 18, 31, 0.36);
+      --scratch-a: #3f282c;
+      --scratch-b: #1e1416;
+      --scratch-text: #f3dada;
+    }
+
+    [data-theme="gold"] {
+      --bg-deep: #09090b;
+      --bg-surface: #141311;
+      --bg-elevated: #1d1b16;
+      --accent: #e6c25b;
+      --accent-dark: #b8860b;
+      --accent-glow: rgba(230, 194, 91, 0.4);
+      --accent-soft: rgba(184, 134, 11, 0.22);
+      --text-main: #f7f3ea;
+      --text-muted: #b0a899;
+      --border-subtle: rgba(230, 194, 91, 0.38);
+      --scratch-a: #473b21;
+      --scratch-b: #1f1a10;
+      --scratch-text: #f6e7bb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.06em;
+    }
+
+    /* =========================================================================
+       VISIBILIDAD INICIAL CRÍTICA (NO DEPENDE DE JS)
+       ========================================================================= */
+    #lock-screen {
+      display: flex;
+      opacity: 1;
+      min-height: 100vh;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1rem 2.5rem;
+    }
+
+    #main-content {
+      display: none;
+      width: 100%;
+    }
+
+    /* Capa de bruma sutil cinematográfica */
+    .fog-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 12%, var(--accent-soft), transparent 72%),
+        radial-gradient(ellipse 65% 48% at 85% 88%, var(--accent-soft), transparent 72%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.015), transparent 62%);
+      animation: fogPulse 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes fogPulse {
+      0% { opacity: 0.65; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Canvas de partículas densas */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Paneles y botones */
+    .panel {
+      background: linear-gradient(160deg, rgba(18, 18, 22, 0.94), rgba(9, 9, 11, 0.97));
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.7), 0 0 30px var(--accent-soft);
+      backdrop-filter: blur(8px);
+    }
+
+    .accent-btn {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #09090b;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    [data-theme="red"] .accent-btn {
+      color: #fff8f8;
+    }
+
+    .accent-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px var(--accent-glow);
+      filter: brightness(1.08);
+    }
+
+    .accent-btn:active {
+      transform: translateY(0);
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--border-subtle);
+      background: rgba(18, 18, 22, 0.86);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #09090b;
+      font-weight: 600;
+    }
+
+    [data-theme="red"] .filter-btn.active {
+      color: #fff8f8;
+    }
+
+    /* Separador ornamentado con rombo central */
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .ornate-divider::before,
+    .ornate-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.72;
+    }
+
+    .ornate-diamond {
+      width: 9px;
+      height: 9px;
+      transform: rotate(45deg);
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    /* Overlay dramático de ACCESO CONCEDIDO */
+    #unlock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, var(--accent-soft), transparent 65%), #050507;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    #unlock-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .unlock-stamp {
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 1.1rem 2.4rem;
+      box-shadow: 0 0 46px var(--accent-glow), inset 0 0 24px var(--accent-soft);
+      transform: scale(0.86);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    }
+
+    #unlock-overlay.active .unlock-stamp {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Animaciones de error y revelación */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-8px); }
+      36% { transform: translateX(7px); }
+      54% { transform: translateX(-5px); }
+      72% { transform: translateX(4px); }
+    }
+
+    .shake {
+      animation: shakeError 0.45s ease-in-out;
+    }
+
+    @keyframes fadeInReveal {
+      0% { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .reveal-anim {
+      animation: fadeInReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Polaroids oscuras inclinadas */
+    .polaroid-card {
+      background: #17171c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 12px 22px 12px;
+      border-radius: 0.65rem;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.62);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .polaroid-card:hover,
+    .polaroid-card:focus-within {
+      transform: rotate(0deg) scale(1.04) !important;
+      z-index: 10;
+      border-color: var(--border-subtle);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78), 0 0 24px var(--accent-soft);
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #0d0d10;
+      overflow: hidden;
+      border-radius: 0.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.5s ease;
+    }
+
+    .polaroid-card:hover .polaroid-frame img {
+      transform: scale(1.05);
+    }
+
+    .polaroid-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      background: radial-gradient(circle at center, var(--accent-soft), #0c0c0f 85%);
+    }
+
+    /* Cupones Rasca y Gana */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 168px;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      z-index: 2;
+      transition: opacity 0.45s ease;
+    }
+
+    .scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .coupon-redeemed .scratch-wrapper {
+      opacity: 0.62;
+      filter: grayscale(0.55);
+    }
+
+    /* Pizarrón de metas */
+    .goal-item {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .goal-done .goal-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.72;
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantalla de inicio: el toque activa el sonido -->
+  <div id="start-screen" style="position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:1.5rem;text-align:center;background:radial-gradient(circle at center,#1a0507,#050507 70%);">
+    <p class="font-display text-2xl sm:text-4xl font-bold text-white">¿Te atreves a entrar?</p>
+    <button id="start-btn" type="button" class="accent-btn rounded-xl px-6 py-4 text-sm tracking-wider uppercase font-display">Toca para entrar, si te atreves</button>
+    <p class="text-xs" style="color:var(--text-muted);">Sube el volumen 🔊</p>
+  </div>
+  <!-- Audio HTML5 para Fase 2 ("Coincidir — Macaco") -->
+  <audio id="bg-song" loop preload="none"></audio>
+  
+
+  <!-- Capas visuales de fondo -->
+  <div class="fog-layer" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Overlay dramático al desbloquear -->
+  <div id="unlock-overlay" role="status" aria-live="assertive">
+    <div class="unlock-stamp rounded-xl text-center">
+      <p class="font-display text-2xl sm:text-4xl font-black tracking-[0.22em]">
+        ACCESO CONCEDIDO
+      </p>
+      <p class="text-[11px] uppercase tracking-[0.28em] mt-2 text-white/85">
+        Ahora suena: Coincidir — Macaco
+      </p>
+    </div>
+  </div>
+
+  <!-- Barra superior fija: Selector de tema, Sonido, MP3 local e indicador -->
+  <div class="fixed top-3 right-3 z-50 flex flex-col items-end gap-2 max-w-[95vw]">
+    <div class="flex items-center gap-2 flex-wrap justify-end">
+      <button
+        id="theme-red-btn"
+        type="button"
+        class="ghost-btn rounded-full px-3 py-1.5 text-xs font-medium tracking-wide flex items-center gap-1.5 backdrop-blur-md"
+        title="Tema Rojo Oscuro"
+      >
+        <span class="inline-block w-2.5 h-2.5 rounded-full" style="background: #c1121f;"></span>
+        <span>Rojo Oscuro</span>
+      </button>
+
+      <button
+        id="theme-gold-btn"
+        type="button"
+        class="ghost-btn rounded-full px-3 py-1.5 text-xs font-medium tracking-wide flex items-center gap-1.5 backdrop-blur-md"
+        title="Tema Dorado"
+      >
+        <span class="inline-block w-2.5 h-2.5 rounded-full" style="background: #e6c25b;"></span>
+        <span>Dorado</span>
+      </button>
+
+      <button
+        id="audio-toggle-btn"
+        type="button"
+        class="ghost-btn rounded-full px-3 py-1.5 text-xs font-medium tracking-wide flex items-center gap-1.5 backdrop-blur-md"
+        title="Activar o silenciar sonido"
+      >
+        <span id="audio-icon">🔇</span>
+        <span id="audio-label">Sonido: OFF</span>
+      </button>
+
+      
+    </div>
+
+    <div
+      id="now-playing-badge"
+      class="hidden ghost-btn rounded-full px-3.5 py-1.5 text-[11px] font-medium tracking-wide flex items-center gap-1.5 backdrop-blur-md"
+      style="border-color: var(--accent);"
+      aria-live="polite"
+    >
+      <span class="inline-block w-2 h-2 rounded-full animate-pulse" style="background: var(--accent);"></span>
+      <span id="now-playing-text">Ahora suena: Coincidir — Macaco</span>
+    </div>
+  </div>
+
+  <!-- Contenedor principal -->
+  <div class="content-layer w-full">
+
+    <!-- =======================================================================
+         PANTALLA 1: CANDADO (VISIBLE POR DEFECTO EN HTML/CSS)
+         ======================================================================= -->
+    <section id="lock-screen" aria-label="Pantalla de bloqueo de 3 pruebas">
+      <div id="lock-card" class="panel rounded-3xl p-6 sm:p-9 w-full max-w-lg mx-auto">
+        <div class="text-center mb-6">
+          <p class="text-[11px] uppercase tracking-[0.28em] mb-2" style="color: var(--accent);">
+            Archivo Confidencial · 01 / 01 / 2027
+          </p>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+            Acceso Restringido
+          </h1>
+          <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--text-muted);">
+            Supera las 3 pruebas de nuestra historia para abrir tu regalo de 15 meses, Astrid.
+          </p>
+        </div>
+
+        <div class="ornate-divider mb-6" aria-hidden="true">
+          <span class="ornate-diamond"></span>
+        </div>
+
+        <!-- Puntos de progreso 1/3, 2/3, 3/3 -->
+        <div class="flex items-center justify-center gap-3 mb-7" aria-label="Progreso de pruebas">
+          <div id="step-dot-0" class="w-11 h-1.5 rounded-full transition-all duration-300" style="background: var(--accent);"></div>
+          <div id="step-dot-1" class="w-11 h-1.5 rounded-full bg-white/15 transition-all duration-300"></div>
+          <div id="step-dot-2" class="w-11 h-1.5 rounded-full bg-white/15 transition-all duration-300"></div>
+        </div>
+
+        <!-- Bloque de pregunta (SIN <form> nativo) -->
+        <div class="space-y-4">
+          <div class="rounded-2xl p-4 sm:p-5 border" style="border-color: var(--border-subtle); background: rgba(0, 0, 0, 0.38);">
+            <p id="question-counter" class="text-[11px] uppercase tracking-[0.22em] mb-2" style="color: var(--text-muted);">
+              Prueba 1 de 3
+            </p>
+            <label id="question-text" for="quiz-input" class="block font-display text-base sm:text-lg text-white leading-snug">
+              ¿En qué mes empezó nuestra historia?
+            </label>
+          </div>
+
+          <input
+            id="quiz-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="none"
+            placeholder="Escribe tu respuesta aquí..."
+            class="w-full rounded-xl px-4 py-3.5 text-sm sm:text-base bg-black/55 text-white placeholder-white/30 border focus:outline-none transition-colors"
+            style="border-color: var(--border-subtle);"
+          />
+
+          <p id="quiz-feedback" class="text-xs min-h-[1.25rem] text-center" style="color: #f87171;"></p>
+
+          <button
+            id="quiz-submit-btn"
+            type="button"
+            class="accent-btn w-full rounded-xl py-3.5 text-sm tracking-wider uppercase font-display"
+          >
+            Verificar Respuesta
+          </button>
+        </div>
+
+        
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PANTALLA 2: CONTENIDO PRINCIPAL (OCULTO POR DEFECTO EN HTML/CSS)
+         ======================================================================= -->
+    <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-14 space-y-12 sm:space-y-16">
+
+      <!-- 1. Encabezado principal -->
+      <header class="text-center max-w-2xl mx-auto">
+        <p class="text-xs uppercase tracking-[0.3em] mb-3" style="color: var(--accent);">
+          Edición 03 · Archivo Desbloqueado
+        </p>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight text-white">
+          15 Meses — 1 de Enero, 2027
+        </h1>
+        <p class="text-xs sm:text-sm mt-3 tracking-wide" style="color: var(--text-muted);">
+          Una nueva etapa para nosotros, Astrid
+        </p>
+        <div class="ornate-divider mt-6" aria-hidden="true">
+          <span class="ornate-diamond"></span>
+        </div>
+      </header>
+
+      <!-- 2. Carta de 15 Meses + Contador en vivo -->
+      <section class="panel rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto space-y-8">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.25em] mb-4" style="color: var(--accent);">
+            Carta · Para Astrid
+          </p>
+          <p class="text-base sm:text-lg leading-relaxed text-white/95 font-light">
+            Ya son 15 meses juntos Astrid, la verdad el tiempo se va bien rápido jajaja. Me gusta mucho lo que hemos construido, cómo nos la pasamos cuando nos vemos y también que en los días malos solo con mirarte me sube el ánimo. Hemos tenido pedillos y cosas así, pero siempre lo hablamos y lo arreglamos. Gracias por ser tú, amor, por estar aquí conmigo y por todos los momentos bonitos. Te amo muchísimo 🖤
+          </p>
+        </div>
+
+        <div class="ornate-divider" aria-hidden="true">
+          <span class="ornate-diamond"></span>
+        </div>
+
+        <!-- Contador en vivo desde 1 de octubre de 2025 -->
+        <div class="text-center">
+          <p class="text-[11px] uppercase tracking-[0.24em] mb-4" style="color: var(--text-muted);">
+            Tiempo juntos desde el 1 de octubre de 2025
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="rounded-2xl p-3.5 sm:p-4 border bg-black/40" style="border-color: var(--border-subtle);">
+              <span id="cnt-days" class="block font-display text-2xl sm:text-4xl font-bold text-white">0</span>
+              <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em]" style="color: var(--accent);">Días</span>
+            </div>
+            <div class="rounded-2xl p-3.5 sm:p-4 border bg-black/40" style="border-color: var(--border-subtle);">
+              <span id="cnt-hours" class="block font-display text-2xl sm:text-4xl font-bold text-white">00</span>
+              <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em]" style="color: var(--accent);">Horas</span>
+            </div>
+            <div class="rounded-2xl p-3.5 sm:p-4 border bg-black/40" style="border-color: var(--border-subtle);">
+              <span id="cnt-mins" class="block font-display text-2xl sm:text-4xl font-bold text-white">00</span>
+              <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em]" style="color: var(--accent);">Minutos</span>
+            </div>
+            <div class="rounded-2xl p-3.5 sm:p-4 border bg-black/40" style="border-color: var(--border-subtle);">
+              <span id="cnt-secs" class="block font-display text-2xl sm:text-4xl font-bold text-white">00</span>
+              <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em]" style="color: var(--accent);">Segundos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ornate-divider" aria-hidden="true">
+        <span class="ornate-diamond"></span>
+      </div>
+
+      <!-- 3. Galería de 4 Polaroids Oscuras -->
+      <section class="space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-[11px] uppercase tracking-[0.26em] mb-2" style="color: var(--accent);">
+            Recuerdos en Oscuro
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Nuestra Galería
+          </h2>
+          <p class="text-xs sm:text-sm mt-2" style="color: var(--text-muted);">
+            Cuatro fotos favoritas guardadas con un toque de humor.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-5 px-1">
+          <!-- Foto 1 -->
+          <figure class="polaroid-card" style="transform: rotate(-2.4deg);">
+            <div class="polaroid-frame">
+              <div class="polaroid-fallback">
+                <span class="font-display text-2xl" style="color: var(--accent);">01</span>
+                <span class="text-xs">foto 1.jpeg</span>
+              </div>
+              <img src="foto 1.jpeg" alt="Foto 1" loading="lazy" onerror="this.style.display='none';" />
+            </div>
+            <figcaption class="text-center text-xs sm:text-[13px] leading-snug text-white/90 mt-3.5 px-1">
+              Nosotros intentando salir serios… y fallando desde el segundo uno.
+            </figcaption>
+          </figure>
+
+          <!-- Foto 2 -->
+          <figure class="polaroid-card" style="transform: rotate(2deg);">
+            <div class="polaroid-frame">
+              <div class="polaroid-fallback">
+                <span class="font-display text-2xl" style="color: var(--accent);">02</span>
+                <span class="text-xs">foto 2.jpeg</span>
+              </div>
+              <img src="foto 2.jpeg" alt="Foto 2" loading="lazy" onerror="this.style.display='none';" />
+            </div>
+            <figcaption class="text-center text-xs sm:text-[13px] leading-snug text-white/90 mt-3.5 px-1">
+              Espíritu navideño nivel: gorros en plena tienda y cero vergüenza.
+            </figcaption>
+          </figure>
+
+          <!-- Foto 3 -->
+          <figure class="polaroid-card" style="transform: rotate(-1.8deg);">
+            <div class="polaroid-frame">
+              <div class="polaroid-fallback">
+                <span class="font-display text-2xl" style="color: var(--accent);">03</span>
+                <span class="text-xs">foto 3.jpeg</span>
+              </div>
+              <img src="foto 3.jpeg" alt="Foto 3" loading="lazy" onerror="this.style.display='none';" />
+            </div>
+            <figcaption class="text-center text-xs sm:text-[13px] leading-snug text-white/90 mt-3.5 px-1">
+              El equipo oficial de sobrevivencia a días pesados y antojos.
+            </figcaption>
+          </figure>
+
+          <!-- Foto 4 -->
+          <figure class="polaroid-card" style="transform: rotate(2.3deg);">
+            <div class="polaroid-frame">
+              <div class="polaroid-fallback">
+                <span class="font-display text-2xl" style="color: var(--accent);">04</span>
+                <span class="text-xs">foto 4.jpeg</span>
+              </div>
+              <img src="foto 4.jpeg" alt="Foto 4" loading="lazy" onerror="this.style.display='none';" />
+            </div>
+            <figcaption class="text-center text-xs sm:text-[13px] leading-snug text-white/90 mt-3.5 px-1">
+              La prueba definitiva de que sí sabemos salir a caminar (a veces).
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="ornate-divider" aria-hidden="true">
+        <span class="ornate-diamond"></span>
+      </div>
+
+      <!-- 4. Sección de 15 Cupones Rasca y Gana -->
+      <section class="space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-[11px] uppercase tracking-[0.26em] mb-2" style="color: var(--accent);">
+            Vales Interactivos · 2027
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            15 Cupones Rasca y Gana
+          </h2>
+          <p class="text-xs sm:text-sm mt-2" style="color: var(--text-muted);">
+            Desliza el dedo o el cursor para raspar cada vale y márcalo como canjeado cuando quieras usarlo.
+          </p>
+        </div>
+
+        <!-- Barra de contador y filtros -->
+        <div class="panel rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-block w-2.5 h-2.5 rounded-full" style="background: var(--accent); box-shadow: 0 0 10px var(--accent-glow);"></span>
+            <span id="coupons-counter" class="font-display text-sm sm:text-base text-white tracking-wider">
+              15/15 disponibles
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap justify-center">
+            <button type="button" class="filter-btn ghost-btn active rounded-xl px-3.5 py-2 text-xs" data-filter="all">
+              Todos
+            </button>
+            <button type="button" class="filter-btn ghost-btn rounded-xl px-3.5 py-2 text-xs" data-filter="available">
+              Disponibles
+            </button>
+            <button type="button" class="filter-btn ghost-btn rounded-xl px-3.5 py-2 text-xs" data-filter="redeemed">
+              Canjeados
+            </button>
+          </div>
+        </div>
+
+        <div id="coupons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <div class="panel rounded-2xl p-4">
+          <p class="font-display text-sm text-white mb-2">Historial de vales usados</p>
+          <ul id="coupons-history" class="space-y-1 text-xs" style="color: var(--text-muted);"></ul>
+        </div>
+        <p id="coupons-empty" class="hidden text-center text-xs py-6" style="color: var(--text-muted);">
+          No hay cupones en este filtro por ahora.
+        </p>
+      </section>
+
+      <div class="ornate-divider" aria-hidden="true">
+        <span class="ornate-diamond"></span>
+      </div>
+
+      <!-- 5. Pizarrón libre de metas 2027 -->
+      <section class="panel rounded-3xl p-6 sm:p-9 max-w-3xl mx-auto w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.25em] mb-1.5" style="color: var(--accent);">
+              Espacio Libre
+            </p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              Pizarrón de Metas 2027
+            </h2>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
+              Anota metas para el año, elige una categoría y descárgalas cuando quieras.
+            </p>
+          </div>
+          <button
+            id="download-goals-btn"
+            type="button"
+            class="ghost-btn rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-center gap-2 shrink-0"
+          >
+            <span>⬇</span>
+            <span>Descargar .txt</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+          <input
+            id="goal-input"
+            type="text"
+            placeholder="Escribe una meta para 2027..."
+            class="flex-1 rounded-xl px-4 py-3 text-sm bg-black/50 text-white placeholder-white/30 border focus:outline-none"
+            style="border-color: var(--border-subtle);"
+          />
+          <select
+            id="goal-category"
+            aria-label="Categoría de la meta"
+            class="rounded-xl px-3.5 py-3 text-sm bg-black/60 text-white border focus:outline-none cursor-pointer"
+            style="border-color: var(--border-subtle);"
+          >
+            <option value="Juntos">Juntos</option>
+            <option value="Personal">Personal</option>
+            <option value="Viaje">Viaje</option>
+          </select>
+          <button
+            id="goal-submit-btn"
+            type="button"
+            class="accent-btn rounded-xl px-5 py-3 text-sm font-medium shrink-0"
+          >
+            Agregar meta
+          </button>
+        </div>
+
+        <ul id="goals-list" class="space-y-2.5">
+          <!-- Metas guardadas en localStorage -->
+        </ul>
+        <p id="goals-empty" class="text-center text-xs py-6 hidden" style="color: var(--text-muted);">
+          Todavía no hay metas anotadas. ¡Agrega la primera arriba!
+        </p>
+      </section>
+
+      <div class="ornate-divider" aria-hidden="true">
+        <span class="ornate-diamond"></span>
+      </div>
+
+      <!-- 6. Pie de página: Ediciones anteriores y Reiniciar candado -->
+      <footer class="pt-2 text-center space-y-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.26em] mb-1" style="color: var(--accent);">
+            Colección Completa
+          </p>
+          <h3 class="font-display text-lg text-white">Archivo de Ediciones Anteriores</h3>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="https://kenyon6019.github.io/mi-pagina1/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ghost-btn rounded-xl px-5 py-3 text-sm font-medium inline-flex items-center gap-2"
+          >
+            <span>Edición 01</span>
+            <span style="color: var(--accent);">↗</span>
+          </a>
+          <a
+            href="https://kenyon6019.github.io/mi-pagina2/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ghost-btn rounded-xl px-5 py-3 text-sm font-medium inline-flex items-center gap-2"
+          >
+            <span>Edición 02</span>
+            <span style="color: var(--accent);">↗</span>
+          </a>
+        </div>
+
+        <div class="pt-4 space-y-3">
+          <p class="text-[11px]" style="color: var(--text-muted);">
+            Hecho con cariño para Astrid · 1 de Enero de 2027
+          </p>
+          <button
+            id="reset-lock-btn"
+            type="button"
+            class="text-[11px] underline decoration-dotted underline-offset-4 opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
+            style="color: var(--text-muted);"
+          >
+            Reiniciar candado / pruebas
+          </button>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. CONSTANTES Y UTILIDADES
+      // =====================================================================
+      const STORAGE_KEYS = {
+        theme: 'astrid_15m_theme',
+        unlocked: 'astrid_15m_unlocked',
+        coupons: 'astrid_15m_coupons_v1',
+        goals: 'astrid_15m_goals_v1',
+        history: 'astrid_15m_history_v1'
+      };
+
+      const START_DATE = new Date('2025-10-01T00:00:00').getTime();
+
+      const QUESTIONS = [
+        {
+          prompt: '¿En qué mes empezó nuestra historia?',
+          answers: ['octubre', 'en octubre', 'octubre 2025', 'octubre de 2025', 'en octubre de 2025']
+        },
+        {
+          prompt: '¿Cuál fue la primera canción que te dediqué / puse en nuestra página?',
+          answers: ['coincidir', 'coincidir macaco', 'coincidir de macaco']
+        },
+        {
+          prompt: '¿Cuál es nuestra canción de Rata Blanca?',
+          answers: ['la leyenda del hada y el mago', 'leyenda del hada y el mago']
+        }
+      ];
+
+      // CAMBIA AQUÍ LA CONTRASEÑA para reactivar un vale
+      const CLAVE_VALES = 'KenyonTieneRazon';
+      const COUPONS_DATA = [
+        'Día de ver películas de miedo la de terror que tú elijas.',
+        'Elegís qué comemos hoy.',
+        'Vale por un postre o antojo sorpresa cuando tengas un día pesado en el trabajo o la U.',
+        'Masaje de espalda / cuello de 20 minutos sin interrupciones',
+        'Día de "yo resuelvo el plan": Solo dime cuándo y yo me encargo de organizar la salida.',
+        'Día de yo invito te invito a lo que que querás',
+        'Comodín de paz: Úsalo en una pequeña discusión para parar, respirar y hablarlo tranquilos con un abrazo.',
+        'Tarde de fotos y recuerdo: Salir a dar la vuelta y tomarnos fotos nuevas para actualizar la galería.',
+        'Vale por un café / bebida favorita a domicilio o en salida rápida.',
+        'Deseo libre 2027: Un plan, detalle o favor especial que tú propongas (obviamente que sea posible jajaja)',
+        'Vale por un "tienes la razón": Úsalo para ganar una discusión boba o elegir a la fuerza algo cuando no nos pongamos de acuerdo',
+        'Maratón de lo que tú digas: Serie, anime, videos de YouTube o una trilogía de acción/suspenso entera con botanas incluidas.',
+        'Tarde de juegos: Una revancha en el juego que tú elijas (de mesa, de cartas o en el teléfono/consola) y el que pierda paga un antojo después.',
+        'Vale por una carta escrita a mano: Para ese día en que solo necesites leer algo bonito y recordar por qué me encantas.',
+        'Vale por un "hoy cocino/caliento yo"'
+      ];
+
+      function normalizeText(str) {
+        return String(str || '')
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ');
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {}
+      }
+
+      // Referencias DOM
+      const htmlEl = document.documentElement;
+      const lockScreen = document.getElementById('lock-screen');
+      const lockCard = document.getElementById('lock-card');
+      const mainContent = document.getElementById('main-content');
+      const unlockOverlay = document.getElementById('unlock-overlay');
+
+      const themeRedBtn = document.getElementById('theme-red-btn');
+      const themeGoldBtn = document.getElementById('theme-gold-btn');
+      const audioToggleBtn = document.getElementById('audio-toggle-btn');
+      const audioIcon = document.getElementById('audio-icon');
+      const audioLabel = document.getElementById('audio-label');
+      const bgSongEl = document.getElementById('bg-song');
+      const nowPlayingBadge = document.getElementById('now-playing-badge');
+      const nowPlayingText = document.getElementById('now-playing-text');
+
+      const questionCounter = document.getElementById('question-counter');
+      const questionText = document.getElementById('question-text');
+      const quizInput = document.getElementById('quiz-input');
+      const quizFeedback = document.getElementById('quiz-feedback');
+      const quizSubmitBtn = document.getElementById('quiz-submit-btn');
+      const resetLockBtn = document.getElementById('reset-lock-btn');
+
+      const cntDays = document.getElementById('cnt-days');
+      const cntHours = document.getElementById('cnt-hours');
+      const cntMins = document.getElementById('cnt-mins');
+      const cntSecs = document.getElementById('cnt-secs');
+
+      const couponsGrid = document.getElementById('coupons-grid');
+      const couponsCounter = document.getElementById('coupons-counter');
+      const couponsEmpty = document.getElementById('coupons-empty');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      const goalInput = document.getElementById('goal-input');
+      const goalCategory = document.getElementById('goal-category');
+      const goalSubmitBtn = document.getElementById('goal-submit-btn');
+      const goalsList = document.getElementById('goals-list');
+      const goalsEmpty = document.getElementById('goals-empty');
+      const downloadGoalsBtn = document.getElementById('download-goals-btn');
+
+      // Estado
+      let isUnlocked = false;
+      let currentStep = 0;
+      let currentFilter = 'all';
+      let couponsState = readJSON(STORAGE_KEYS.coupons, {});
+      let goals = readJSON(STORAGE_KEYS.goals, []);
+      const scratchCanvasRefs = [];
+      Object.values(couponsState).forEach((c) => { if (!c.redeemed) c.scratched = false; });
+
+      // =====================================================================
+      // 2. TEMA (ROJO OSCURO / DORADO)
+      // =====================================================================
+      function applyTheme(theme) {
+        const valid = theme === 'gold' ? 'gold' : 'red';
+        htmlEl.setAttribute('data-theme', valid);
+        themeRedBtn.style.borderColor = valid === 'red' ? 'var(--accent)' : 'var(--border-subtle)';
+        themeGoldBtn.style.borderColor = valid === 'gold' ? 'var(--accent)' : 'var(--border-subtle)';
+        try {
+          localStorage.setItem(STORAGE_KEYS.theme, valid);
+        } catch (err) {}
+        redrawUnscratchedCanvases();
+      }
+
+      let savedTheme = 'red';
+      try {
+        savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'red';
+      } catch (err) {}
+      applyTheme(savedTheme);
+
+      themeRedBtn.addEventListener('click', () => applyTheme('red'));
+      themeGoldBtn.addEventListener('click', () => applyTheme('gold'));
+
+      // =====================================================================
+      // 3. PARTÍCULAS DENSAS (110 a 220 en 3 capas de profundidad)
+      // =====================================================================
+      const pCanvas = document.getElementById('particles-canvas');
+      const pCtx = pCanvas ? pCanvas.getContext('2d') : null;
+      let particles = [];
+
+      function resizeParticles() {
+        if (!pCanvas || !pCtx) return;
+        pCanvas.width = window.innerWidth;
+        pCanvas.height = window.innerHeight;
+        const areaCount = Math.floor((window.innerWidth * window.innerHeight) / 9000);
+        const count = Math.max(110, Math.min(220, areaCount));
+        particles = Array.from({ length: count }, (_, idx) => {
+          const tier = idx % 3;
+          const r = tier === 0
+            ? Math.random() * 1.1 + 0.5
+            : tier === 1
+              ? Math.random() * 1.9 + 1.1
+              : Math.random() * 2.8 + 1.8;
+          const speed = tier === 0 ? 0.45 : tier === 1 ? 0.9 : 1.35;
+          return {
+            x: Math.random() * pCanvas.width,
+            y: Math.random() * pCanvas.height,
+            r: r,
+            vx: (Math.random() - 0.5) * 0.4 * speed,
+            vy: -(Math.random() * 0.42 + 0.14) * speed,
+            alpha: tier === 0
+              ? Math.random() * 0.28 + 0.1
+              : tier === 1
+                ? Math.random() * 0.42 + 0.18
+                : Math.random() * 0.58 + 0.24,
+            glow: tier === 2 ? 12 : tier === 1 ? 7 : 3,
+            phase: Math.random() * Math.PI * 2,
+            twinkle: Math.random() * 0.025 + 0.008
+          };
+        });
+      }
+
+      function animateParticles() {
+        if (!pCanvas || !pCtx) return;
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        const isGold = htmlEl.getAttribute('data-theme') === 'gold';
+        const rgb = isGold ? '230, 194, 91' : '193, 18, 31';
+
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          p.phase += p.twinkle;
+          p.x += p.vx + Math.sin(p.phase) * 0.12;
+          p.y += p.vy;
+          if (p.y < -16) {
+            p.y = pCanvas.height + 16;
+            p.x = Math.random() * pCanvas.width;
+          }
+          if (p.x < -16) p.x = pCanvas.width + 16;
+          if (p.x > pCanvas.width + 16) p.x = -16;
+
+          const currentAlpha = Math.max(0.06, Math.min(0.88, p.alpha * (0.75 + 0.25 * Math.sin(p.phase))));
+          pCtx.beginPath();
+          pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          pCtx.fillStyle = 'rgba(' + rgb + ', ' + currentAlpha.toFixed(3) + ')';
+          pCtx.shadowColor = 'rgba(' + rgb + ', 0.72)';
+          pCtx.shadowBlur = p.glow;
+          pCtx.fill();
+        }
+        pCtx.shadowBlur = 0;
+        window.requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', resizeParticles);
+      resizeParticles();
+      animateParticles();
+
+      // =====================================================================
+      // 4. AUDIO EN DOS FASES
+      // =====================================================================
+      const LOCAL_SONG_CANDIDATES = [
+        './coincidir.mp3',
+        './Coincidir.mp3',
+        './COINCIDIR.mp3',
+        './cancion.mp3'
+      ];
+
+      let audioCtx = null;
+      let masterGain = null;
+      let isAudioPlaying = false;
+      let ambientTimer = null;
+      let heartbeatTimer = null;
+      let currentAudioMode = 'none';
+
+      function updateNowPlaying(text) {
+        if (!isAudioPlaying) {
+          nowPlayingBadge.classList.add('hidden');
+          return;
+        }
+        nowPlayingBadge.classList.remove('hidden');
+        nowPlayingText.textContent = 'Ahora suena: ' + text;
+      }
+
+      function ensureAudioCtx() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return false;
+            audioCtx = new Ctx();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function stopAllAudio() {
+        window.clearTimeout(ambientTimer);
+        window.clearTimeout(heartbeatTimer);
+        ambientTimer = null;
+        heartbeatTimer = null;
+        try {
+          bgSongEl.pause();
+        } catch (err) {}
+        if (audioCtx && masterGain) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+        }
+        currentAudioMode = 'none';
+        updateNowPlaying('');
+      }
+
+      function playHeartbeat() {
+        if (!isAudioPlaying || !audioCtx || currentAudioMode !== 'suspense') return;
+        const now = audioCtx.currentTime;
+        [0, 0.24].forEach((offset, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(idx === 0 ? 58 : 48, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(30, now + offset + 0.16);
+          gain.gain.setValueAtTime(0.0001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.18 : 0.12, now + offset + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.22);
+          osc.connect(gain).connect(masterGain);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.24);
+        });
+        heartbeatTimer = window.setTimeout(playHeartbeat, 2100);
+      }
+
+      function playSuspenseLoop() {
+        if (!isAudioPlaying || !audioCtx || currentAudioMode !== 'suspense') return;
+        const now = audioCtx.currentTime;
+        function nota(freq, inicio, dura, volumen, tipo) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = tipo;
+          osc.frequency.setValueAtTime(freq, now + inicio);
+          gain.gain.setValueAtTime(0.0001, now + inicio);
+          gain.gain.exponentialRampToValueAtTime(volumen, now + inicio + (dura > 3 ? 1.5 : 0.02));
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + inicio + dura);
+          osc.connect(gain).connect(masterGain);
+          osc.start(now + inicio);
+          osc.stop(now + inicio + dura + 0.05);
+        }
+        // Cajita de música siniestra (melodía original)
+        [659.25, 987.77, 932.33, 659.25, 783.99, 739.99, 523.25, 493.88].forEach((f, i) => {
+          nota(f, i * 0.62, 1.6, 0.11, 'sine');
+          nota(f * 2.01, i * 0.62, 0.7, 0.025, 'sine'); // brillo desafinado
+        });
+        // Fondo grave y disonante
+        nota(82.41, 0, 6, 0.07, 'triangle');
+        nota(116.54, 0, 6, 0.05, 'triangle');
+        // Chirrido lejano, de vez en cuando
+        if (Math.random() < 0.4) {
+          nota(1244.5, 3, 3.2, 0.018, 'sawtooth');
+          nota(1318.5, 3, 3.2, 0.018, 'sawtooth');
+        }
+        ambientTimer = window.setTimeout(playSuspenseLoop, 5600);
+      }
+      function playWarmLoop() {
+        if (!isAudioPlaying || !audioCtx || currentAudioMode !== 'warm') return;
+        const now = audioCtx.currentTime;
+        const chords = [
+          [261.63, 329.63, 392.0],
+          [220.0, 261.63, 329.63],
+          [174.61, 220.0, 261.63],
+          [196.0, 246.94, 293.66]
+        ];
+        const chord = chords[Math.floor((Date.now() / 4200) % chords.length)];
+        chord.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.075 - i * 0.012, now + 0.9);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+          osc.connect(gain).connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 4.3);
+        });
+        ambientTimer = window.setTimeout(playWarmLoop, 4000);
+      }
+
+      function startWarmFallback() {
+        if (!isAudioPlaying || !isUnlocked) return;
+        if (ensureAudioCtx()) {
+          currentAudioMode = 'warm';
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.45, now + 0.8);
+          playWarmLoop();
+          updateNowPlaying('Coincidir — Macaco');
+        }
+      }
+
+      function tryPlayCandidates(sources, index) {
+        if (!isAudioPlaying || !isUnlocked) return;
+        if (index >= sources.length) {
+          startWarmFallback();
+          return;
+        }
+        bgSongEl.src = sources[index];
+        const promise = bgSongEl.play();
+        if (promise && typeof promise.then === 'function') {
+          promise.then(() => {
+            currentAudioMode = 'mp3';
+            updateNowPlaying('Coincidir — Macaco');
+          }).catch(() => {
+            tryPlayCandidates(sources, index + 1);
+          });
+        } else {
+          startWarmFallback();
+        }
+      }
+
+      function startAudioForPhase() {
+        stopAllAudio();
+        if (!isAudioPlaying) return;
+        if (!isUnlocked) {
+          const sintetico = () => {
+            if (isUnlocked || !isAudioPlaying || !ensureAudioCtx()) return;
+            currentAudioMode = 'suspense';
+            const now = audioCtx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.exponentialRampToValueAtTime(0.55, now + 0.65);
+            playSuspenseLoop();
+            playHeartbeat();
+            updateNowPlaying('Atmósfera de suspenso');
+          };
+          ensureAudioCtx();
+          bgSongEl.src = './intro.mp3';
+          bgSongEl.play().then(() => {
+            currentAudioMode = 'mp3';
+            updateNowPlaying('Atmósfera de suspenso');
+          }).catch(sintetico);
+        } else {
+          tryPlayCandidates(LOCAL_SONG_CANDIDATES, 0);
+        }
+      }
+
+      audioToggleBtn.addEventListener('click', () => {
+        isAudioPlaying = !isAudioPlaying;
+        audioIcon.textContent = isAudioPlaying ? '🔊' : '🔇';
+        audioLabel.textContent = isAudioPlaying ? 'Sonido: ON' : 'Sonido: OFF';
+        if (isAudioPlaying) {
+          startAudioForPhase();
+        } else {
+          stopAllAudio();
+        }
+      });
+      const startScreen = document.getElementById('start-screen');
+      document.getElementById('start-btn').addEventListener('click', () => {
+        startScreen.style.display = 'none';
+        isAudioPlaying = true;
+        audioIcon.textContent = '🔊';
+        audioLabel.textContent = 'Sonido: ON';
+        startAudioForPhase();
+      });
+
+
+      // =====================================================================
+      // 5. CONTADOR EN VIVO (1 de octubre de 2025)
+      // =====================================================================
+      function updateLiveCounter() {
+        const diff = Math.max(0, Date.now() - START_DATE);
+        const totalSecs = Math.floor(diff / 1000);
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+
+        cntDays.textContent = String(days);
+        cntHours.textContent = String(hours).padStart(2, '0');
+        cntMins.textContent = String(mins).padStart(2, '0');
+        cntSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateLiveCounter();
+      window.setInterval(updateLiveCounter, 1000);
+
+      // =====================================================================
+      // 6. PANTALLA DE CANDADO (3 PRUEBAS + ACCESO CONCEDIDO)
+      // =====================================================================
+      function updateQuestionUI() {
+        const q = QUESTIONS[currentStep];
+        questionCounter.textContent = 'Prueba ' + (currentStep + 1) + ' de ' + QUESTIONS.length;
+        questionText.textContent = q.prompt;
+        quizInput.value = '';
+        quizFeedback.textContent = '';
+
+        for (let i = 0; i < QUESTIONS.length; i += 1) {
+          const dot = document.getElementById('step-dot-' + i);
+          if (dot) {
+            dot.style.background = i <= currentStep ? 'var(--accent)' : 'rgba(255,255,255,0.15)';
+          }
+        }
+      }
+
+      function showLockScreen() {
+        isUnlocked = false;
+        currentStep = 0;
+        lockScreen.style.display = 'flex';
+        mainContent.style.display = 'none';
+        mainContent.classList.remove('reveal-anim');
+        updateQuestionUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (isAudioPlaying) {
+          startAudioForPhase();
+        }
+      }
+
+      function showMainContent() {
+        isUnlocked = true;
+        try {
+          localStorage.setItem(STORAGE_KEYS.unlocked, 'true');
+        } catch (err) {}
+        lockScreen.style.display = 'none';
+        mainContent.style.display = 'block';
+        mainContent.classList.add('reveal-anim');
+        initCoupons();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (isAudioPlaying) {
+          startAudioForPhase();
+        }
+      }
+
+      function triggerUnlockSequence() {
+        unlockOverlay.classList.add('active');
+        window.setTimeout(() => {
+          showMainContent();
+          window.setTimeout(() => {
+            unlockOverlay.classList.remove('active');
+          }, 300);
+        }, 1800);
+      }
+
+      function verifyAnswer() {
+        const userAnswer = normalizeText(quizInput.value);
+        const clean = (t) => normalizeText(t).replace(/[.,;:!¡?¿"'()-]/g, ' ').replace(/\s+/g, ' ').trim();
+        const accepted = QUESTIONS[currentStep].answers.map(clean);
+
+        if (!userAnswer) {
+          quizFeedback.style.color = '#f87171';
+          quizFeedback.textContent = 'Escribe una respuesta para continuar.';
+          return;
+        }
+
+        if (accepted.includes(clean(userAnswer))) {
+          quizFeedback.style.color = '#86efac';
+          quizFeedback.textContent = '¡Correcto!';
+          currentStep += 1;
+
+          if (currentStep >= QUESTIONS.length) {
+            window.setTimeout(triggerUnlockSequence, 300);
+          } else {
+            window.setTimeout(() => {
+              quizFeedback.style.color = '#f87171';
+              updateQuestionUI();
+              quizInput.focus();
+            }, 340);
+          }
+        } else {
+          quizFeedback.style.color = '#f87171';
+          quizFeedback.textContent = 'Respuesta incorrecta. Intenta de nuevo…';
+          lockCard.classList.remove('shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('shake');
+        }
+      }
+
+      quizSubmitBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        verifyAnswer();
+      });
+
+      quizInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          verifyAnswer();
+        }
+      });
+
+      resetLockBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.unlocked);
+        } catch (err) {}
+        showLockScreen();
+      });
+
+      // =====================================================================
+      // 7. 15 CUPONES RASCA Y GANA + FILTROS
+      // =====================================================================
+      // Ventana propia: confirm/prompt pueden estar bloqueados
+      function ventana(mensaje, pideClave) {
+        return new Promise((resolve) => {
+          const fondo = document.createElement('div');
+          fondo.style.cssText = 'position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,0.8);';
+          fondo.innerHTML = '<div class="panel rounded-2xl p-6 w-full max-w-sm text-center space-y-4"><p class="text-sm text-white"></p><input type="password" class="w-full rounded-xl px-4 py-3 text-sm bg-black/60 text-white border"><div class="flex gap-3"><button type="button" class="ghost-btn flex-1 rounded-xl py-3 text-sm">Cancelar</button><button type="button" class="accent-btn flex-1 rounded-xl py-3 text-sm">Aceptar</button></div></div>';
+          fondo.querySelector('p').textContent = mensaje;
+          const input = fondo.querySelector('input');
+          if (!pideClave) input.style.display = 'none';
+          const botones = fondo.querySelectorAll('button');
+          const cerrar = (valor) => { fondo.remove(); resolve(valor); };
+          botones[0].addEventListener('click', () => cerrar(null));
+          botones[1].addEventListener('click', () => cerrar(pideClave ? input.value.trim() : true));
+          document.body.appendChild(fondo);
+          if (pideClave) input.focus();
+        });
+      }
+      function renderHistory() {
+        const list = document.getElementById('coupons-history');
+        const log = readJSON(STORAGE_KEYS.history, []);
+        list.innerHTML = '';
+        (log.length ? log : [null]).forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item ? 'Vale ' + String(item.vale).padStart(2, '0') + ' usado el ' + item.fecha : 'Todavía no se ha usado ninguno.';
+          list.appendChild(li);
+        });
+      }
+      function updateCouponsCounter() {
+        let redeemed = 0;
+        for (let i = 0; i < COUPONS_DATA.length; i += 1) {
+          if (couponsState[i] && couponsState[i].redeemed) {
+            redeemed += 1;
+          }
+        }
+        couponsCounter.textContent = (COUPONS_DATA.length - redeemed) + '/' + COUPONS_DATA.length + ' disponibles · ' + redeemed + ' usados';
+        renderHistory();
+      }
+
+      function applyCouponFilter() {
+        const cards = couponsGrid.querySelectorAll('article[data-redeemed]');
+        let visible = 0;
+        cards.forEach((card) => {
+          const isRedeemed = card.getAttribute('data-redeemed') === 'true';
+          let show = true;
+          if (currentFilter === 'available') show = !isRedeemed;
+          if (currentFilter === 'redeemed') show = isRedeemed;
+          card.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+        couponsEmpty.classList.toggle('hidden', visible > 0);
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-filter') || 'all';
+          applyCouponFilter();
+        });
+      });
+
+      function drawScratchCover(canvas, index) {
+        const parent = canvas.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        const w = Math.max(200, Math.round(rect.width));
+        const h = Math.max(150, Math.round(rect.height));
+        canvas.width = w;
+        canvas.height = h;
+
+        const ctx = canvas.getContext('2d');
+        ctx.globalCompositeOperation = 'source-over';
+
+        const styles = window.getComputedStyle(htmlEl);
+        const cA = styles.getPropertyValue('--scratch-a').trim() || '#3f282c';
+        const cB = styles.getPropertyValue('--scratch-b').trim() || '#1e1416';
+        const cText = styles.getPropertyValue('--scratch-text').trim() || '#f3dada';
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, cA);
+        grad.addColorStop(0.5, '#686870');
+        grad.addColorStop(1, cB);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        for (let i = 0; i < w; i += 14) {
+          ctx.fillRect(i, 0, 2, h);
+        }
+
+        ctx.fillStyle = cText;
+        ctx.font = '600 13px Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('CUPÓN ' + String(index + 1).padStart(2, '0'), w / 2, h / 2 - 12);
+        ctx.font = '400 12px Inter, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.fillText('Raspa aquí para descubrir', w / 2, h / 2 + 12);
+      }
+
+      function redrawUnscratchedCanvases() {
+        scratchCanvasRefs.forEach((ref) => {
+          const st = couponsState[ref.index] || {};
+          if (!st.scratched) {
+            drawScratchCover(ref.canvas, ref.index);
+          }
+        });
+      }
+
+      function initCoupons() {
+        couponsGrid.innerHTML = '';
+        scratchCanvasRefs.length = 0;
+
+        COUPONS_DATA.forEach((text, index) => {
+          const st = couponsState[index] || { scratched: false, redeemed: false };
+
+          const card = document.createElement('article');
+          card.className = 'panel rounded-2xl p-4 flex flex-col gap-3' + (st.redeemed ? ' coupon-redeemed' : '');
+          card.setAttribute('data-redeemed', st.redeemed ? 'true' : 'false');
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between text-[11px] uppercase tracking-[0.2em]';
+          header.style.color = 'var(--text-muted)';
+
+          const valeLabel = document.createElement('span');
+          valeLabel.textContent = 'Vale ' + String(index + 1).padStart(2, '0') + ' / ' + COUPONS_DATA.length;
+
+          const statusBadge = document.createElement('span');
+          statusBadge.textContent = st.redeemed ? 'Canjeado' : 'Disponible';
+
+          header.appendChild(valeLabel);
+          header.appendChild(statusBadge);
+
+          const wrapper = document.createElement('div');
+          wrapper.className = 'scratch-wrapper';
+
+          const inner = document.createElement('div');
+          inner.className = 'absolute inset-0 flex items-center justify-center p-4 text-center';
+
+          const p = document.createElement('p');
+          p.className = 'text-xs sm:text-sm leading-relaxed text-white/95';
+          p.textContent = text;
+          inner.appendChild(p);
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'scratch-canvas' + (st.scratched ? ' revealed' : '');
+          canvas.setAttribute('aria-label', 'Raspa el cupón ' + (index + 1));
+
+          wrapper.appendChild(inner);
+          wrapper.appendChild(canvas);
+
+          const redeemBtn = document.createElement('button');
+          redeemBtn.type = 'button';
+          redeemBtn.className = 'rounded-xl py-2.5 px-3 text-xs font-medium tracking-wide ' + (st.redeemed ? 'ghost-btn' : 'accent-btn');
+          redeemBtn.textContent = st.redeemed ? 'Canjeado' : 'Canjear';
+
+          redeemBtn.disabled = !st.scratched && !st.redeemed;
+          redeemBtn.style.opacity = redeemBtn.disabled ? '0.45' : '1';
+          if (redeemBtn.disabled) redeemBtn.textContent = 'Raspa para canjear';
+          card.appendChild(header);
+          card.appendChild(wrapper);
+          card.appendChild(redeemBtn);
+          couponsGrid.appendChild(card);
+
+          scratchCanvasRefs.push({ canvas: canvas, index: index });
+
+          if (!st.scratched) {
+            window.requestAnimationFrame(() => drawScratchCover(canvas, index));
+          }
+
+          let isScratching = false;
+          let strokes = 0;
+
+          function getPos(ev) {
+            const r = canvas.getBoundingClientRect();
+            const pt = ev.touches && ev.touches.length ? ev.touches[0] : ev;
+            return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+          }
+
+          function checkRevealPercent(ctx) {
+            try {
+              const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+              let transparent = 0;
+              const step = 16;
+              for (let i = 3; i < data.length; i += 4 * step) {
+                if (data[i] < 40) transparent += 1;
+              }
+              const total = data.length / (4 * step);
+              if (transparent / total > 0.35) {
+                canvas.classList.add('revealed');
+                redeemBtn.disabled = false;
+                redeemBtn.style.opacity = '1';
+                redeemBtn.textContent = 'Canjear';
+                couponsState[index] = Object.assign({}, couponsState[index] || {}, { scratched: true });
+                writeJSON(STORAGE_KEYS.coupons, couponsState);
+              }
+            } catch (err) {}
+          }
+
+          function scratchAt(ev) {
+            if (!isScratching || canvas.classList.contains('revealed')) return;
+            if (ev.cancelable) ev.preventDefault();
+            const pos = getPos(ev);
+            const ctx = canvas.getContext('2d');
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = '#000'; // borrar por completo
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+            ctx.fill();
+            strokes += 1;
+            if (strokes % 8 === 0) {
+              checkRevealPercent(ctx);
+            }
+          }
+
+          canvas.addEventListener('mousedown', (e) => { isScratching = true; scratchAt(e); });
+          canvas.addEventListener('mousemove', scratchAt);
+          window.addEventListener('mouseup', () => { isScratching = false; });
+
+          canvas.addEventListener('touchstart', (e) => { isScratching = true; scratchAt(e); }, { passive: false });
+          canvas.addEventListener('touchmove', scratchAt, { passive: false });
+          canvas.addEventListener('touchend', () => { isScratching = false; checkRevealPercent(canvas.getContext('2d')); });
+          canvas.addEventListener('mouseup', () => { checkRevealPercent(canvas.getContext('2d')); });
+
+          redeemBtn.addEventListener('click', async () => {
+            const current = couponsState[index] || { scratched: false, redeemed: false };
+            const nextRedeemed = !current.redeemed;
+            if (nextRedeemed) {
+              if (!(await ventana('¿Usar este vale? Después solo se reactiva con contraseña.'))) return;
+              const log = readJSON(STORAGE_KEYS.history, []);
+              log.push({ vale: index + 1, fecha: new Date().toLocaleString('es-GT') });
+              writeJSON(STORAGE_KEYS.history, log);
+            } else {
+              const clave = await ventana('Contraseña para reactivar este vale:', true);
+              if (clave === null) return;
+              if (clave !== CLAVE_VALES) {
+                await ventana('Contraseña incorrecta.');
+                return;
+              }
+            }
+            couponsState[index] = Object.assign({}, current, { redeemed: nextRedeemed });
+            writeJSON(STORAGE_KEYS.coupons, couponsState);
+
+            card.classList.toggle('coupon-redeemed', nextRedeemed);
+            card.setAttribute('data-redeemed', nextRedeemed ? 'true' : 'false');
+            statusBadge.textContent = nextRedeemed ? 'Canjeado' : 'Disponible';
+            redeemBtn.textContent = nextRedeemed ? 'Canjeado' : 'Canjear';
+            redeemBtn.className = 'rounded-xl py-2.5 px-3 text-xs font-medium tracking-wide ' + (nextRedeemed ? 'ghost-btn' : 'accent-btn');
+
+            updateCouponsCounter();
+            applyCouponFilter();
+          });
+        });
+
+        updateCouponsCounter();
+        applyCouponFilter();
+      }
+
+      // =====================================================================
+      // 8. PIZARRÓN DE METAS 2027 (CATEGORÍA + FECHA + DESCARGAR .TXT)
+      // =====================================================================
+      function formatToday() {
+        return new Date().toLocaleDateString('es-GT', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      function renderGoals() {
+        goalsList.innerHTML = '';
+        if (!Array.isArray(goals) || goals.length === 0) {
+          goalsEmpty.classList.remove('hidden');
+          return;
+        }
+        goalsEmpty.classList.add('hidden');
+
+        goals.forEach((goal, index) => {
+          const li = document.createElement('li');
+          li.className = 'goal-item flex items-center justify-between gap-3 rounded-xl px-4 py-3 border ' + (goal.done ? 'goal-done' : '');
+          li.style.borderColor = 'var(--border-subtle)';
+          li.style.background = 'rgba(0, 0, 0, 0.34)';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-start gap-3 flex-1 min-w-0';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = Boolean(goal.done);
+          checkbox.className = 'w-4 h-4 mt-1 shrink-0 cursor-pointer accent-red-600';
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'flex-1 min-w-0';
+
+          const span = document.createElement('span');
+          span.className = 'goal-text block text-sm text-white/95 break-words';
+          span.textContent = goal.text;
+
+          const meta = document.createElement('div');
+          meta.className = 'flex items-center gap-2 mt-1 flex-wrap';
+
+          const catBadge = document.createElement('span');
+          catBadge.className = 'text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border';
+          catBadge.style.borderColor = 'var(--border-subtle)';
+          catBadge.style.color = 'var(--accent)';
+          catBadge.textContent = goal.category || 'Juntos';
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'text-[10px] uppercase tracking-wider';
+          dateSpan.style.color = 'var(--text-muted)';
+          dateSpan.textContent = goal.date || '2027';
+
+          meta.appendChild(catBadge);
+          meta.appendChild(dateSpan);
+
+          textWrap.appendChild(span);
+          textWrap.appendChild(meta);
+          left.appendChild(checkbox);
+          left.appendChild(textWrap);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'text-xs px-2.5 py-1 rounded-lg hover:bg-white/10 transition-colors shrink-0 cursor-pointer';
+          delBtn.style.color = 'var(--text-muted)';
+          delBtn.textContent = 'Eliminar';
+
+          li.appendChild(left);
+          li.appendChild(delBtn);
+          goalsList.appendChild(li);
+
+          checkbox.addEventListener('change', () => {
+            goals[index].done = checkbox.checked;
+            writeJSON(STORAGE_KEYS.goals, goals);
+            renderGoals();
+          });
+
+          delBtn.addEventListener('click', () => {
+            goals.splice(index, 1);
+            writeJSON(STORAGE_KEYS.goals, goals);
+            renderGoals();
+          });
+        });
+      }
+
+      function addGoal() {
+        const text = goalInput.value.trim();
+        if (!text) return;
+        goals.push({
+          text: text,
+          category: goalCategory.value || 'Juntos',
+          done: false,
+          date: formatToday()
+        });
+        writeJSON(STORAGE_KEYS.goals, goals);
+        goalInput.value = '';
+        renderGoals();
+        goalInput.focus();
+      }
+
+      goalSubmitBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        addGoal();
+      });
+
+      goalInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addGoal();
+        }
+      });
+
+      downloadGoalsBtn.addEventListener('click', () => {
+        const lines = [
+          'METAS 2027 — ASTRID & YO',
+          'Edición 03 · 15 Meses (01/01/2027)',
+          '----------------------------------',
+          ''
+        ];
+        if (!goals.length) {
+          lines.push('(Todavía no hay metas agregadas)');
+        } else {
+          goals.forEach((g, i) => {
+            lines.push(
+              (i + 1) + '. [' + (g.done ? 'x' : ' ') + '] [' + (g.category || 'Juntos') + '] ' +
+              g.text + ' (' + (g.date || '2027') + ')'
+            );
+          });
+        }
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'metas-2027-astrid.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // =====================================================================
+      // 9. INICIALIZACIÓN SEGURA
+      // =====================================================================
+      renderGoals();
+      updateQuestionUI();
+    })();
+  </script>
+</body>
+</html>
